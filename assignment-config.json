@@ -1,0 +1,22 @@
+{
+  "assignmentNumber": 4082,
+  "project": "Events",
+  "serviceA": "Booking",
+  "serviceB": "TicketCapacity",
+  "initialResources": [
+    {
+      "resourceId": "4082-R1",
+      "capacity": 4102
+    },
+    {
+      "resourceId": "4082-R2",
+      "capacity": 4107
+    },
+    {
+      "resourceId": "4082-R3",
+      "capacity": 4112
+    }
+  ],
+  "businessRuleLimit": 3,
+  "namespace": "scm-4082"
+}

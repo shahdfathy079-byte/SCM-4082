@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+option csharp_namespace = "TicketCapacityService";
+
+package ticketcapacity;
+
+service TicketCapacity {
+  rpc GetAvailability (AvailabilityRequest) returns (AvailabilityResponse);
+  rpc ReserveSeats (ReserveSeatsRequest) returns (ReservationResponse);
+  rpc AdjustReservation (AdjustReservationRequest) returns (ReservationResponse);
+  rpc ReleaseSeats (ReleaseSeatsRequest) returns (ReservationResponse);
+}
+
+message AvailabilityRequest {
+  string resource_id = 1;
+}
+
+message AvailabilityResponse {
+  string resource_id = 1;
+  int32 total_capacity = 2;
+  int32 available_seats = 3;
+}
+
+message ReserveSeatsRequest {
+  string transaction_id = 1;
+  string resource_id = 2;
+  int32 seats = 3;
+}
+
+message AdjustReservationRequest {
+  string transaction_id = 1;
+  string resource_id = 2;
+  int32 new_seats = 3;
+}
+
+message ReleaseSeatsRequest {
+  string transaction_id = 1;
+  string resource_id = 2;
+}
+
+message ReservationResponse {
+  bool success = 1;
+  string message = 2;
+  string transaction_id = 3;
+  string resource_id = 4;
+  int32 available_seats = 5;
+}

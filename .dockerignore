@@ -1,0 +1,23 @@
+
+# .NET build files
+**/bin/
+**/obj/
+
+# Visual Studio
+**/.vs/
+**/*.user
+**/*.suo
+
+# Git
+.git/
+
+# VS Code
+.vscode/
+
+# Test results
+**/TestResults/
+
+# Secrets and environment files
+.env
+.env.*
+**/secrets.json

@@ -1,0 +1,88 @@
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: scm-4082
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ticket-capacity
+  namespace: scm-4082
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ticket-capacity
+  template:
+    metadata:
+      labels:
+        app: ticket-capacity
+    spec:
+      containers:
+        - name: ticket-capacity
+          image: shahd1s/4082-ticket-capacity-service:v1
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              name: grpc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ticket-capacity
+  namespace: scm-4082
+spec:
+  type: ClusterIP
+  selector:
+    app: ticket-capacity
+  ports:
+    - name: grpc
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: booking
+  namespace: scm-4082
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: booking
+  template:
+    metadata:
+      labels:
+        app: booking
+    spec:
+      containers:
+        - name: booking
+          image: shahd1s/4082-booking-service:v1
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:8080"
+            - name: TicketCapacity__Url
+              value: "http://ticket-capacity:8080"
+            - name: Jwt__Key
+              valueFrom:
+                secretKeyRef:
+                  name: booking-secrets
+                  key: Jwt__Key
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: booking
+  namespace: scm-4082
+spec:
+  type: ClusterIP
+  selector:
+    app: booking
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

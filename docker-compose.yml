@@ -1,0 +1,23 @@
+services:
+  ticket-capacity:
+    build:
+      context: .
+      dockerfile: TicketCapacityService/Dockerfile
+    image: 4082-ticket-capacity-service:latest
+    container_name: 4082-ticket-capacity
+    ports:
+      - "5096:8080"
+
+  booking:
+    build:
+      context: .
+      dockerfile: BookingService/Dockerfile
+    image: 4082-booking-service:latest
+    container_name: 4082-booking
+    ports:
+      - "5049:8080"
+    environment:
+      Jwt__Key: ${JWT_KEY}
+      TicketCapacity__Url: http://172.18.0.2:8080
+    depends_on:
+      - ticket-capacity
