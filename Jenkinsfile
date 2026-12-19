@@ -37,6 +37,21 @@ pipeline {
                 bat '"C:/Users/Shahoda/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -f BookingService/Dockerfile -t %BOOKING_IMAGE%:%BUILD_NUMBER% .'
             }
         }
+        stage('Docker Push') {
+            steps {
+        withCredentials([usernamePassword(
+            credentialsId: 'dockerhub-creds',
+            usernameVariable: 'DOCKERHUB_USER',
+            passwordVariable: 'DOCKERHUB_TOKEN'
+        )]) {
+            bat '''
+                echo %DOCKERHUB_TOKEN% | "C:/Users/Shahoda/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" login -u %DOCKERHUB_USER% --password-stdin
+                "C:/Users/Shahoda/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" push %CAPACITY_IMAGE%:%BUILD_NUMBER%
+                "C:/Users/Shahoda/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" push %BOOKING_IMAGE%:%BUILD_NUMBER%
+            '''
+        }
+    }
+}
     }
 
     post {
