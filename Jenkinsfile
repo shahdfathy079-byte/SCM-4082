@@ -32,10 +32,16 @@ pipeline {
 
         stage('Docker Build') {
            steps {
-                bat '"C:/Users/Shahoda/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" version'
-                bat '"C:/Users/Shahoda/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -f TicketCapacityService/Dockerfile -t %CAPACITY_IMAGE%:%BUILD_NUMBER% .'
-                bat '"C:/Users/Shahoda/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -f BookingService/Dockerfile -t %BOOKING_IMAGE%:%BUILD_NUMBER% .'
-            }
+               bat '''
+    powershell -NoProfile -NonInteractive -Command "$env:DOCKERHUB_TOKEN | & 'C:/Users/Shahoda/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe' login -u $env:DOCKERHUB_USER --password-stdin"
+    if errorlevel 1 exit /b 1
+
+    "C:/Users/Shahoda/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" push %CAPACITY_IMAGE%:%BUILD_NUMBER%
+    if errorlevel 1 exit /b 1
+
+    "C:/Users/Shahoda/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" push %BOOKING_IMAGE%:%BUILD_NUMBER%
+    if errorlevel 1 exit /b 1
+''' }
         }
         stage('Docker Push') {
             steps {
