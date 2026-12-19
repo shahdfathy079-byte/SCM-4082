@@ -32,9 +32,10 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                bat 'docker build -f TicketCapacityService/Dockerfile -t %CAPACITY_IMAGE%:%BUILD_NUMBER% .'
-                bat 'docker build -f BookingService/Dockerfile -t %BOOKING_IMAGE%:%BUILD_NUMBER% .'
-            }
+                bat '"C:\Users\Shahoda\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe" version'
+                bat '"C:\Users\Shahoda\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe" build -f TicketCapacityService/Dockerfile -t %CAPACITY_IMAGE%:%BUILD_NUMBER% .'
+                bat '"C:\Users\Shahoda\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe" build -f BookingService/Dockerfile -t %BOOKING_IMAGE%:%BUILD_NUMBER% .'
+             }
         }
     }
 
