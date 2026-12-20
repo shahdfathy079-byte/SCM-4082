@@ -43,25 +43,24 @@ pipeline {
 
         stage('Docker Push') {
             steps {
-                withCredentials([usernamePassword(
-                    credentialsId: 'dockerhub-creds-new',
-                    usernameVariable: 'DOCKERHUB_USER',
-                    passwordVariable: 'DOCKERHUB_TOKEN'
+                withCredentials([string(
+                    credentialsId: 'dockerhub-token',
+                    variable: 'DOCKERHUB_TOKEN'
                 )]) {
                     powershell '''
-                        $env:DOCKERHUB_TOKEN | & $env:DOCKER_EXE login -u $env:DOCKERHUB_USER --password-stdin
+                        $env:DOCKERHUB_TOKEN | & $env:DOCKER_EXE login -u "shahd1s" --password-stdin
 
                         if ($LASTEXITCODE -ne 0) {
                             exit 1
                         }
 
-                        & $env:DOCKER_EXE push "$env:CAPACITY_IMAGE:$env:BUILD_NUMBER"
+                        & $env:DOCKER_EXE push "$env:CAPACITY_IMAGE`:$env:BUILD_NUMBER"
 
                         if ($LASTEXITCODE -ne 0) {
                             exit 1
                         }
 
-                        & $env:DOCKER_EXE push "$env:BOOKING_IMAGE:$env:BUILD_NUMBER"
+                        & $env:DOCKER_EXE push "$env:BOOKING_IMAGE`:$env:BUILD_NUMBER"
 
                         if ($LASTEXITCODE -ne 0) {
                             exit 1
