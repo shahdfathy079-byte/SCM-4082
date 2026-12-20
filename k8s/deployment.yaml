@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: ticket-capacity
-          image: shahd1s/4082-ticket-capacity-service:v1
+          image: shahd1s/4082-ticket-capacity-service:15
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
@@ -58,7 +58,7 @@ spec:
     spec:
       containers:
         - name: booking
-          image: shahd1s/4082-booking-service:v1
+          image: shahd1s/4082-booking-service:15
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
